@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Login</title>
+
+  <!-- Icons & Font -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    :root{
+      --bg: #1E2125;
+      --card: rgba(255,255,255,0.06);
+      --border: rgba(255,255,255,0.12);
+      --text: #e8eaed;
+      --muted: #a7b0b8;
+
+      --primary: #6C63FF;   /* Indigo */
+      --primary-2: #4EA8DE; /* Sky */
+      --accent:  #00F5D4;   /* Mint */
+      --danger:  #f72585;
+
+      --shadow: 0 10px 35px rgba(0,0,0,.45);
+      --radius: 16px;
+    }
+
+    *{ box-sizing:border-box; margin:0; padding:0 }
+    html,body{ height:100% }
+    body{
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 500px at 10% -10%, #2a2f35 0%, transparent 60%),
+                  radial-gradient(900px 400px at 120% 120%, #2a2f35 0%, transparent 60%),
+                  var(--bg);
+      display:flex; align-items:center; justify-content:center;
+      padding:24px;
+      overflow-x:hidden;
+    }
+
+    /* soft floating particles */
+    .glow::before, .glow::after{
+      content:"";
+      position:absolute; inset:auto;
+      width:220px; height:220px;
+      filter: blur(80px);
+      opacity:.18; border-radius:50%;
+      z-index:-1;
+    }
+    .glow::before{ background: linear-gradient(135deg, var(--primary), var(--accent)); top:-60px; left:-60px; }
+    .glow::after{  background: linear-gradient(135deg, var(--primary-2), var(--danger)); bottom:-60px; right:-60px; }
+
+    .card{
+      position:relative;
+      width:100%; max-width:440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      overflow:hidden;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+    .card:hover{ transform: translateY(-3px); box-shadow: 0 18px 50px rgba(0,0,0,.55); }
+
+    .card-header{
+      padding:28px 26px 20px;
+      border-bottom:1px solid var(--border);
+      display:grid; gap:10px; text-align:center;
+    }
+    .logo-badge{
+      margin:0 auto;
+      width:56px; height:56px; border-radius:14px;
+      display:grid; place-items:center;
+      color:#fff; font-size:22px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 6px 25px rgba(108,99,255,.35);
+    }
+    .title{
+      font-family:'Orbitron', sans-serif;
+      font-weight:700; letter-spacing:.5px; font-size:1.35rem;
+    }
+    .subtitle{ color:var(--muted); font-size:.95rem }
+
+    .card-body{ padding:22px 26px 24px; display:grid; gap:16px }
+
+    .field{ display:grid; gap:8px }
+    .label{ color:var(--muted); font-size:.9rem }
+
+    .input-wrap{ position:relative }
+    .input-wrap i{
+      position:absolute; left:12px; top:50%; transform:translateY(-50%);
+      color:#9aa4ae; font-size:14px; pointer-events:none;
+      transition: color .2s ease;
+    }
+    .input{
+      width:100%; padding:12px 12px 12px 38px;
+      border-radius:12px; border:1px solid var(--border);
+      background:#262a2f; color:var(--text); font-size:0.95rem;
+      outline:none; transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .input::placeholder{ color:#8b949e; opacity:.85 }
+    .input:focus{
+      border-color: rgba(108,99,255,.55);
+      box-shadow: 0 0 0 3px rgba(108,99,255,.18), inset 0 0 0 9999px rgba(255,255,255,0.01);
+      background:#2a2f35;
+    }
+    .input:focus + i{ color:var(--primary); }
+
+    .row{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; color:var(--muted); font-size:.9rem; margin-top:4px;
+    }
+    .row a{ color:#a8c7fa; text-decoration:none }
+    .row a:hover{ text-decoration:underline }
+
+    .btn{
+      width:100%; border:0; cursor:pointer;
+      padding:12px 14px; border-radius:12px; font-weight:700; color:#fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      box-shadow: 0 8px 24px rgba(108,99,255,.35);
+      transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+      position:relative; overflow:hidden;
+    }
+    .btn:hover{ transform: translateY(-2px); box-shadow: 0 14px 36px rgba(108,99,255,.45); }
+    .btn:active{ transform: translateY(0) scale(.99); }
+
+    /* sweep highlight */
+    .btn::after{
+      content:""; position:absolute; inset:0; transform: translateX(-120%);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.14), transparent);
+      transition: transform .5s ease;
+    }
+    .btn:hover::after{ transform: translateX(120%); }
+
+    .card-footer{
+      padding:14px 18px; border-top:1px solid var(--border);
+      text-align:center; color:var(--muted); font-size:.85rem
+    }
+
+    /* accessibility & responsiveness */
+    @media (max-width:520px){
+      .card{ border-radius:14px }
+      .card-header{ padding:22px 18px 16px }
+      .card-body{ padding:18px }
+    }
+    @media (prefers-reduced-motion: reduce){
+      .card, .btn, .input{ transition:none }
+      .btn::after{ display:none }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card glow" role="main" aria-labelledby="adminTitle">
+    <header class="card-header">
+      <div class="logo-badge" aria-hidden="true"><i class="fas fa-lock"></i></div>
+      <h1 id="adminTitle" class="title">Admin Portal</h1>
+      <p class="subtitle">Sign in with your admin credentials</p>
+    </header>
+
+    <section class="card-body">
+      <div class="field">
+        <label for="email" class="label">Email</label>
+        <div class="input-wrap">
+          <input id="email" type="email" class="input" placeholder="admin@smit.edu.pk" autocomplete="username" required>
+          <i class="fas fa-user"></i>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password" class="label">Password</label>
+        <div class="input-wrap">
+          <input id="password" type="password" class="input" placeholder="••••••••" autocomplete="current-password" required>
+          <i class="fas fa-key"></i>
+        </div>
+      </div>
+
+      <div class="row">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+          <input type="checkbox" id="remember" style="accent-color:#6C63FF; width:16px; height:16px"> Remember me
+        </label>
+        <a href="#" id="forgot">Forgot password?</a>
+      </div>
+
+      <button id="register-Btn" class="btn">Login</button>
+    </section>
+
+    <footer class="card-footer">
+      © 2025 Saylani Mass IT Training Program. All rights reserved.
+    </footer>
+  </main>
+
+  <!-- Your existing logic -->
+  <script type="module" src="adminLogin.js"></script>
+</body>
+</html>

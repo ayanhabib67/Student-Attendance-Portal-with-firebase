@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal | Attendance & Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+:root {
+    --primary: #2b2f36;        /* Dark gray base */
+    --secondary: #3a3f47;      /* Muted secondary */
+    --success: #4caf50;        /* Softer green */
+    --danger: #d9534f;         /* Muted red */
+    --dark: #1e2125;           /* Page background */
+    --light: #f5f6f7;          /* Text white */
+    --text-primary: #f0f1f2;   /* Main text */
+    --text-secondary: #aeb4bb; /* Muted text */
+    --border: rgba(255, 255, 255, 0.06);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--dark);
+    color: var(--text-primary);
+    padding: 1rem;
+}
+
+/* Header */
+.header {
+    background: var(--secondary);
+    padding: 0.9rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 1.3rem;
+    font-weight: 500;
+    color: var(--light);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.logo-icon {
+    color: var(--success);
+    font-size: 1.6rem;
+}
+
+.user-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -280px;
+    width: 260px;
+    height: 100%;
+    background: var(--primary);
+    color: var(--light);
+    padding: 1.2rem;
+    transition: right 0.3s ease;
+}
+
+#toggle:checked ~ .sidebar {
+    right: 0;
+}
+
+.sidebar h2 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    padding: 0.6rem 0.8rem;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+}
+
+.sidebar ul li:hover {
+    background: var(--secondary);
+}
+
+/* Container */
+.container {
+    max-width: 1000px;
+    margin: 1.8rem auto;
+    padding: 0 1rem;
+}
+
+/* Page Title */
+.page-title {
+    font-size: 1.8rem;
+    font-weight: 500;
+    color: var(--light);
+}
+
+/* Student Info */
+.student-info {
+    background: var(--primary);
+    border-radius: 10px;
+    padding: 1.2rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+.student-photo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid var(--secondary);
+}
+
+.student-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.student-name {
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+.student-id {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Attendance Form */
+.attendance-form {
+    background: var(--primary);
+    border-radius: 10px;
+    padding: 1.2rem;
+}
+
+.form-title {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+}
+
+.form-description {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.8rem;
+}
+
+.form-group {
+    margin-bottom: 0.8rem;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 0.3rem;
+    font-size: 0.85rem;
+}
+
+.form-control {
+    width: 100%;
+    padding: 0.7rem;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--secondary);
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--success);
+}
+
+textarea.form-control {
+    resize: none;
+}
+
+/* Buttons */
+.btn {
+    padding: 0.7rem 1.3rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--light);
+    transition: background 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--success);
+}
+
+.btn-primary:hover {
+    background: #3d8b40;
+}
+
+.btn-secondary {
+    background: var(--secondary);
+}
+
+.btn-secondary:hover {
+    background: #2f343b;
+}
+
+.btn-group {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 0.8rem;
+}
+
+/* Menu Icon */
+.menu-icon {
+    background: var(--secondary);
+    padding: 0.4rem;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+    </style>
+</head>
+<body>
+    <input type="checkbox" id="toggle" style="display: none;">
+    <header class="header">
+        <div class="logo">
+            <i class="fas fa-user-check logo-icon"></i>
+            <span>Student Portal</span>
+        </div>
+        <div class="user-menu">
+            <div class="user-avatar">JS</div>
+        </div>
+        <label for="toggle" class="menu-icon"><i class="fas fa-bars"></i></label>
+    </header>
+
+    <div class="sidebar">
+        <h2>Menu</h2>
+        <ul>
+            <li id="adminPage"><i class="fas fa-user-shield"></i> Admin</li>
+            <li id="ResetPassword"><i class="fas fa-envelope"></i> Reset Password</li>
+            <li id="card"><i class="fas fa-id-card"></i> ID Card</li>
+            <li  id="Logout-Btn"><i class="fas fa-sign-out-alt"></i> Logout</li>
+        </ul>
+    </div>
+
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Student Dashboard</h1>
+        </div>
+        
+        <div class="student-info">
+            <div class="student-photo" id="student-photo">
+                <!-- <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Student Photo"> -->
+            </div>
+            <div class="student-details">
+                <div class="student-name" id="studentName"></div>
+                <div class="student-id" id="rollNumber"></div>
+                <div class="student-meta">
+                    <div class="meta-item">
+                        <div class="meta-label">Location</div>
+                        <div id="branchName"></div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-label">Academic Year</div>
+                        <div id="year"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="attendance-form">
+            <div class="form-header">
+                <h2 class="form-title">Submit Today's Attendance</h2>
+                <p class="form-description">
+                    Your attendance is important for staying on track with your academic progress. 
+                    <span style="font-weight: 600; color: var(--success);">Please mark your status for today.</span>
+                </p>
+            </div>
+            <!-- <form> -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="present" class="form-label">Attendance Status</label>
+                        <select id="present1" class="form-control" required aria-label="Attendance Status">
+                            <option value="" disabled selected>Select your status</option>
+                            <option value="present">Present</option>
+                            <option value="absent">Absent</option>
+                            <option value="late">Late</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group" id="rollNumberInput">
+                    <!-- <label for="rollNumber" class="form-label">Roll Number</label>
+                    <input type="text"  class="form-control" value="SMIT-2023-001" readonly aria-label="Roll Number"/> -->
+                </div>
+                <div class="form-group">
+                    <label for="details" class="form-label">Additional Notes</label>
+                    <textarea id="details" class="form-control" rows="4" placeholder="Any concerns about the class or environment?" aria-label="Additional Notes"></textarea>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" id="SubmitAttendance"  class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Submit Attendance
+                    </button>
+                    <button type="button"  id="ViewAttendance" class="btn btn-secondary">
+                        <i class="fas fa-calendar-alt"></i> View Attendance
+                    </button>
+                </div>
+            <!-- </form> -->
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="module" src="deshbord.js"></script>
+</body>
+</html>
